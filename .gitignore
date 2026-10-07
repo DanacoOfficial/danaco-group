@@ -59,3 +59,9 @@ dane/
 releases/
 dziennik/
 *.log
+
+# witryna danaco-group: katalogi stron o nazwach pasujących do wzorców wyżej
+# (_source, _samodzielne, srodowiska) są częścią publikowanej strony (audyt 07.10.2026)
+!_source/
+!_samodzielne/
+!srodowiska/

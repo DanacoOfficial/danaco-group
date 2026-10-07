@@ -1,0 +1,76 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   OSIE CZASU — pozioma (.tl-*) i pionowa (.vtl-*)
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ─── POZIOMA OŚ CZASU ─── */
+.tl-tabs {
+  display: flex; flex-wrap: wrap;
+  gap: clamp(16px, 3vw, 48px);
+  border-bottom: 1px solid var(--line);
+}
+.tl-tab {
+  padding: 0 0 var(--space-md);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  position: relative;
+  font-weight: var(--fw-semibold);
+  white-space: nowrap;
+}
+.tl-tab:hover { color: var(--ink); }
+.tl-tab.is-active { color: var(--ink); }
+.tl-tab.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: 2px;
+  background: var(--gold-line);
+}
+
+.tl-panel { display: none; padding-top: clamp(28px, 4vw, 56px); }
+.tl-panel.is-active { display: block; }
+.tl-panel .yr {
+  font-family: var(--ff-editorial);
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--gold);
+  line-height: 1;
+}
+.tl-panel h3 { font-weight: var(--fw-regular); margin-top: var(--space-sm); }
+.tl-panel p { color: var(--ink-soft); margin-top: var(--space-md); }
+
+/* ─── PIONOWA OŚ CZASU (Rok po roku) ─── */
+.vtl {
+  position: relative;
+  max-width: 860px;
+  padding-left: 44px;
+}
+.vtl::before {
+  content: "";
+  position: absolute;
+  left: 7px; top: 8px; bottom: 8px;
+  width: 1px;
+  background: var(--line);
+}
+.vtl__item {
+  position: relative;
+  padding-bottom: clamp(32px, 5vw, 64px);
+}
+.vtl__item:last-child { padding-bottom: 0; }
+.vtl__item::before {
+  content: "";
+  position: absolute;
+  left: -44px; top: 6px;
+  width: 15px; height: 15px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid var(--gold-line);
+}
+.vtl__yr {
+  font-family: var(--ff-editorial);
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+  color: var(--gold);
+  line-height: 1;
+}
+.vtl__item h3 { font-weight: var(--fw-regular); margin-top: 10px; }
+.vtl__item p { color: var(--ink-muted); margin-top: 10px; max-width: 60ch; }

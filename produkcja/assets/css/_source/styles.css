@@ -1,0 +1,50 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   DANACO GROUP — Web Design Kit (architektura 3-warstwowa)
+   Wersja: 4.0  ·  Aktualizacja: 2026-05-31
+
+   ARCHITEKTURA:
+   ┌─ Warstwa 1: PRIMITYWY  (tokens.css)
+   │   surowe wartości — kolory, skala wielkości, fontów, spacingu
+   │
+   ├─ Warstwa 2: SEMANTYKA  (typography.css)
+   │   tokeny per region: --nav-*, --hero-*, --sec-*, --foot-* itp.
+   │   ★ TU REGULUJESZ TYPOGRAFIĘ. Zmiana w jednym regionie nie
+   │     wpływa na inne.
+   │
+   └─ Warstwa 3: KOMPONENTY (reset, layout, components/*)
+       używają WYŁĄCZNIE tokenów warstwy 2
+
+   Bazuje na WCAG 2.2 AA.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ─── @font-face (musi być w globalnym entry point dla wszystkich pages) ─── */
+@font-face {
+  font-family: 'Brinnan';
+  src: url('../fonts/Brinnan-Black.woff2') format('woff2'),
+       url('../fonts/Brinnan-Black.otf')   format('opentype');
+  font-weight: 800; font-style: normal; font-display: swap;
+}
+
+/* ─── WARSTWA 1 — primitywy (kolory, skala, fonty, spacing, motion) ─── */
+@import url('tokens.css');
+
+/* ─── WARSTWA 2 — typografia (tokeny semantyczne per region) ─── */
+@import url('typography.css');
+
+/* ─── WARSTWA 3a — reset i baza globalna ─── */
+@import url('reset.css');
+
+/* ─── WARSTWA 3b — layout (siatka, kontenery, sekcje) ─── */
+@import url('layout.css');
+
+/* ─── WARSTWA 3c — komponenty per region ─── */
+@import url('components/header.css');     /* scope: .site-header  → tokeny --nav-* */
+@import url('components/hero.css');       /* scope: .hero         → tokeny --hero-* */
+@import url('components/section.css');    /* scope: treść sekcji  → tokeny --sec-* */
+@import url('components/buttons.css');    /* .btn, .tlink         → --btn-*, --tlink-* */
+@import url('components/card.css');       /* karty: area, navtile, hcard, statblock */
+@import url('components/form.css');       /* formularz + demo-banner */
+@import url('components/accordion.css');  /* accordion z obrazem */
+@import url('components/timeline.css');   /* osie czasu poziome i pionowe */
+@import url('components/misc.css');       /* page-head, statement, onas, founder ... */
+@import url('components/footer.css');     /* scope: .site-footer  → tokeny --foot-* */

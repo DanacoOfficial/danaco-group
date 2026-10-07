@@ -1,0 +1,57 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   PRZYCISKI — .btn, .btn--*, .tlink
+   Używa tokenów --btn-* i --tlink-* z typography.css.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ─── BTN — przycisk główny i warianty (Manrope) ─── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 10px;
+  min-height: var(--btn-min-h);
+  padding: 0 var(--btn-padding-x);
+  font-family: var(--btn-family);
+  font-weight: var(--btn-weight);
+  font-size: var(--btn-size);
+  letter-spacing: var(--btn-tracking);
+  text-transform: var(--btn-transform);
+  white-space: nowrap;
+  border-radius: 0;
+  transition:
+    background var(--dur-normal) var(--ease-standard),
+    color var(--dur-normal),
+    border-color var(--dur-normal);
+}
+.btn svg { width: 16px; height: 16px; transition: transform var(--dur-normal) var(--ease-spring); }
+.btn:hover svg { transform: translateX(5px); }
+
+.btn--primary       { background: var(--blue-900); color: #fff; }
+.btn--primary:hover { background: var(--blue-950); color: #fff; }
+
+.btn--gold       { background: var(--brand-yellow); color: var(--brand-navy); }
+.btn--gold:hover { background: var(--yellow-300);  color: var(--brand-navy); }
+
+.btn--outline       { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+.btn--outline:hover { background: var(--ink); color: #fff; }
+
+.btn--on-dark       { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.55); }
+.btn--on-dark:hover { background: #fff; color: var(--blue-950); border-color: #fff; }
+
+.btn--solid-light       { background: #fff; color: var(--blue-950); }
+.btn--solid-light:hover { background: var(--brand-yellow); color: var(--brand-navy); }
+
+/* ─── TLINK — tekstowy link ze strzałką (DM Sans — linki) ─── */
+.tlink {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: var(--tlink-family);
+  font-size: var(--tlink-size);
+  font-weight: var(--tlink-weight);
+  letter-spacing: var(--tlink-tracking);
+  text-transform: var(--tlink-transform);
+  color: var(--ink);
+  border-radius: 0;
+}
+.tlink svg { width: 16px; height: 16px; transition: transform var(--dur-normal) var(--ease-spring); }
+.tlink:hover { color: var(--gold); }
+.tlink:hover svg { transform: translateX(5px); }
+.tlink--gold  { color: var(--gold); }
+.tlink--light { color: #fff; }

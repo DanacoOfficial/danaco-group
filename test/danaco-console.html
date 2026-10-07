@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Danaco Console — platforma AI Workspace OS | Danaco Group</title>
+<meta name="description" content="Danaco Console — platforma AI Workspace OS rozwijana w Danaco Group: cztery środowiska pracy, moduły, postać mobilna oraz działające prototypy okien.">
+<meta name="theme-color" content="#0B1322">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="canonical" href="https://www.danaco-group.pl/danaco-console.html">
+<meta property="og:url" content="https://www.danaco-group.pl/danaco-console.html">
+<meta property="og:image" content="https://www.danaco-group.pl/assets/img/og/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Danaco Group — Danaco Console — platforma AI Workspace OS">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Danaco Console — platforma AI Workspace OS | Danaco Group">
+<meta name="twitter:description" content="Danaco Console — platforma AI Workspace OS rozwijana w Danaco Group: cztery środowiska pracy, moduły, postać mobilna oraz działające prototypy okien.">
+<meta name="twitter:image" content="https://www.danaco-group.pl/assets/img/og/og-default.jpg">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Danaco Group">
+<meta property="og:title" content="Danaco Console — platforma AI Workspace OS | Danaco Group">
+<meta property="og:description" content="Danaco Console — platforma AI Workspace OS rozwijana w Danaco Group: cztery środowiska pracy, moduły, postać mobilna oraz działające prototypy okien.">
+<meta property="og:locale" content="pl_PL">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/general-sans-300-normal.woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css?v=20260901">
+<link rel="stylesheet" href="assets/css/styles.css?v=20260901">
+<style>
+.dc-prototyp{display:grid;grid-template-columns:17rem 1fr;gap:var(--space-lg,24px);align-items:start}
+.dc-rodziny{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.dc-rodzina{font-family:var(--ff-body);font-size:.82rem;letter-spacing:.02em;min-height:34px;padding:0 14px;cursor:pointer;background:transparent;color:var(--text-muted);border:1px solid var(--border-default);border-radius:var(--radius-pill)}
+.dc-rodzina[aria-pressed="true"]{background:var(--bg-inverse);color:var(--bg-surface);border-color:var(--bg-inverse);font-weight:600}
+.dc-okna{list-style:none;margin:0;padding:0;border:1px solid var(--border-default);border-radius:var(--radius-lg);overflow:hidden;background:var(--bg-surface)}
+.dc-okna li+li{border-top:1px solid var(--border-default)}
+.dc-okno{display:block;padding:10px 14px;color:var(--text-body);text-decoration:none;font-size:.86rem;line-height:1.35}
+.dc-okno:hover{background:var(--bg-subtle)}
+/* Kursywa szeryfowa (Fraunces) w wyróżnieniu części zdania — tym samym wzorcem,
+   co na żywej witrynie grupy: nigdy w całym akapicie, zawsze w akcencie. */
+.dc-akcent em{font-family:var(--ff-editorial);font-style:italic;font-weight:400;color:var(--gold)}
+.dc-okno small{display:block;color:var(--text-muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.74rem}
+.dc-okno[aria-current="true"]{background:var(--bg-subtle);font-weight:600;box-shadow:inset 3px 0 0 var(--brand-yellow)}
+.dc-scena{position:relative;overflow:hidden;border:1px solid var(--border-default);border-radius:var(--radius-lg);height:600px;background:var(--bg-surface)}
+.dc-ramka{position:absolute;top:0;left:0;width:1440px;height:900px;border:0;transform-origin:0 0;display:block}
+.dc-pasek{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px;font-family:var(--ff-display);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
+.dc-pasek a{margin-left:auto;text-transform:none;letter-spacing:0}
+/* Makieta postaci mobilnej i ekranu zawsze widocznego NIE JEST dokumentem
+   o szerokości telefonu — to strona opisowa (do 1100 px), która pokazuje w środku
+   ekran telefonu wraz z opisem funkcji globalnej. Wciśnięta w ramkę o proporcjach
+   telefonu rozjeżdżała się, bo ma własny próg 1100 px. Dlatego idzie w szerokości
+   własnej i jest wyższa niż szersza. */
+.dc-wysoka{height:860px}
+.dc-wysoka .dc-ramka{width:1100px;height:1500px}
+@media (max-width:1100px){
+  .dc-prototyp{grid-template-columns:1fr}
+  .dc-scena, .dc-wysoka{height:58vh;min-height:300px}
+}
+.dc-zrzut{display:none}
+.dc-pasek a,.dc-okno{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.dc-moduly{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:var(--space-lg) 0 0}
+.dc-moduly li{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-family:var(--ff-ui,inherit);font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+@media (max-width:900px){
+  .dc-scena{display:none}
+  .dc-zrzut{display:block;border:1px solid var(--border-default);border-radius:var(--radius-lg);overflow:hidden}
+  .dc-zrzut img{width:100%;height:auto;display:block}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Start",
+      "item": "https://www.danaco-group.pl/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Danaco Console — platforma AI Workspace OS",
+      "item": "https://www.danaco-group.pl/danaco-console.html"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Przejdź do treści</a>
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="nav__brand" href="index.html" aria-label="Danaco Group — strona główna">
+      <img class="logo-dark" src="assets/img/logo/horizontal.png" alt="Danaco Group" width="720" height="120">
+    </a>
+    <nav class="nav__menu" id="nav-menu" aria-label="Menu główne">
+      <div class="nav__item">
+        <a class="nav__link" href="o-nas.html" aria-haspopup="true" aria-expanded="false">O nas <svg class="nav__caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></a>
+        <div class="nav__dd">
+          <div class="nav__dd-inner">
+            <div class="nav__dd-intro">
+              <p class="nav__dd-title">Polsko-estońska <em>grupa kapitałowa.</em></p>
+              <p>Łączymy hotelarstwo premium, legal-tech, nieruchomości i media w jeden, świadomy kierunek wzrostu.</p>
+              <a class="tlink" href="o-nas.html">Poznaj grupę →</a>
+            </div>
+            <div class="nav__dd-list">
+                            <a class="nav__dd-link" href="o-nas.html#kim-jestesmy">Kim jesteśmy</a>
+              <a class="nav__dd-link" href="o-nas.html#misja">Misja i wartości społeczne</a>
+              <a class="nav__dd-link" href="o-nas.html#co-robimy">Co robimy</a>
+              <a class="nav__dd-link" href="zrownowazony-rozwoj.html">Cele i zrównoważony rozwój</a>
+              <a class="nav__dd-link" href="o-nas.html#jak-dzialamy">Jak działamy</a>
+              <a class="nav__dd-link" href="o-nas.html#etyka">Etyka i filozofia biznesu</a>
+              <a class="nav__dd-link" href="historia.html">Nasza historia i obecność</a>
+              <a class="nav__dd-link" href="o-nas.html#portfolio">Nasze portfolio doświadczeń</a>
+              <a class="nav__dd-link" href="zespol.html">Zespół i zarząd</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item">
+        <a class="nav__link" href="struktura.html" aria-haspopup="true" aria-expanded="false">Działalność <svg class="nav__caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></a>
+        <div class="nav__dd">
+          <div class="nav__dd-inner">
+            <div class="nav__dd-intro">
+              <p class="nav__dd-title">Jak działa <em>Danaco Group.</em></p>
+              <p>Architektura branded house — apex inwestycyjny w Tallinie, holding operacyjny w Polsce, marki pod jednym znakiem.</p>
+              <a class="tlink" href="struktura.html">Architektura grupy →</a>
+            </div>
+            <div class="nav__dd-list">
+                            <a class="nav__dd-link" href="struktura.html#przywodztwo">Przywództwo i zarządzanie</a>
+              <a class="nav__dd-link" href="struktura.html#powiazania">Powiązania i zależności</a>
+              <a class="nav__dd-link" href="struktura.html">Struktura i obszary</a>
+              <a class="nav__dd-link" href="inwestycje.html">Inwestycje i kierunek rozwoju</a>
+              <a class="nav__dd-link" href="struktura.html#dyscyplina">Dyscyplina korporacyjna</a>
+              <a class="nav__dd-link" href="obszary.html#technologia">Innowacyjność i koncepcja wzrostu</a>
+              <a class="nav__dd-link" href="struktura.html#lad">Ład korporacyjny i finanse</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item">
+        <a class="nav__link" href="obszary.html" aria-haspopup="true" aria-expanded="false">Portfolio <svg class="nav__caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></a>
+        <div class="nav__dd">
+          <div class="nav__dd-inner">
+            <div class="nav__dd-intro">
+              <p class="nav__dd-title">Sześć obszarów, <em>jeden system jakości.</em></p>
+              <p>Hotelarstwo premium, legal-tech, nieruchomości, media i inwestycje — kompetencje krążą między filarami.</p>
+              <a class="tlink" href="obszary.html">Wszystkie obszary →</a>
+            </div>
+            <div class="nav__dd-list">
+                            <a class="nav__dd-link" href="obszary.html">Co rozwijamy</a>
+              <a class="nav__dd-link" href="danaco-console.html">Danaco Console</a>
+              <a class="nav__dd-link" href="obszary.html#hotelarstwo">Nasze marki hotelowe</a>
+              <a class="nav__dd-link" href="obszary.html#technologia">Nasze flagowe produkty</a>
+              <a class="nav__dd-link" href="kontakt.html">Rozwiązania współpracy</a>
+              <a class="nav__dd-link" href="obszary.html">Danaco Solutions — rozwiązania operacyjne</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item">
+        <a class="nav__link" href="aktualnosci.html" aria-haspopup="true" aria-expanded="false">Danaco Share <svg class="nav__caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></a>
+        <div class="nav__dd">
+          <div class="nav__dd-inner">
+            <div class="nav__dd-intro">
+              <p class="nav__dd-title">Komunikacja <em>i wartości grupy.</em></p>
+              <p>Marka, treści, kontakt z mediami, klub partnerów oraz polityki obowiązujące w grupie.</p>
+              <a class="tlink" href="aktualnosci.html">Newsroom →</a>
+            </div>
+            <div class="nav__dd-list">
+                            <a class="nav__dd-link" href="obszary.html#danaco-brand">Danaco Brand</a>
+              <a class="nav__dd-link" href="obszary.html#danaco-direct">Danaco Direct</a>
+              <a class="nav__dd-link" href="obszary.html#danaco-explore">Danaco Explore</a>
+              <a class="nav__dd-link" href="obszary.html#danaco-club">Danaco Club</a>
+              <a class="nav__dd-link" href="aktualnosci.html">Danaco Newsroom</a>
+              <a class="nav__dd-link" href="danaco-console.html#platforma">Danaco Console</a>
+              <a class="nav__dd-link" href="dokumenty.html">Repozytorium dokumentów</a>
+              <div class="nav__dd-sublist">
+                <span class="nav__dd-subhead">Danaco Policy</span>
+                <a class="nav__dd-link" href="dokumenty/regulamin.html">Polityka prawna</a>
+                <a class="nav__dd-link" href="dokumenty/polityka-prywatnosci.html">Polityka prywatności</a>
+                <a class="nav__dd-link" href="dokumenty/polityka-prywatnosci.html#rodo">RODO</a>
+                <a class="nav__dd-link" href="dokumenty/polityka-cookies.html">Cookies</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a class="nav__link" href="https://pobierz.danaco-group.pl/" rel="noopener">Pobierz</a>
+      <a class="nav__link" href="kontakt.html">Kontakt</a>
+    </nav>
+    <div class="nav__utils">
+      <a class="nav__social" href="https://www.linkedin.com/company/danaco-group" target="_blank" rel="noopener" aria-label="Danaco Group na LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 11-.01-4.13 2.06 2.06 0 01.01 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg></a>
+      <a class="nav__login" href="logowanie.html" title="Logowanie" aria-label="Logowanie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg></a>
+      <button class="nav__toggle" aria-label="Otwórz menu" aria-expanded="false" aria-controls="nav-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-head">
+    <div class="container">
+      <span class="kicker">Portfolio rozwoju · technologia</span>
+      <h1 class="dc-akcent">Danaco <em>Console.</em></h1>
+      <p class="lead">Platforma AI Workspace OS — wielośrodowiskowy system operacyjny dla sztucznej
+      inteligencji, integrujący komunikację, zarządzanie wiedzą, tworzenie treści, projektowanie,
+      automatyzacje procesów oraz rozwój oprogramowania.</p>
+      <a class="tlink hero__link" href="#dorobek">Co rozwijamy w tym produkcie <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+
+      <div class="page-head__aside reveal">
+        <div class="ttl">Metryka</div>
+        <div class="row"><span class="k">Producent</span><span class="v">Danaco Holding Group</span></div>
+        <div class="row"><span class="k">Twórca</span><span class="v">Dariusz Naharnowicz</span></div>
+        <div class="row"><span class="k">Środowiska</span><span class="v">4</span></div>
+        <div class="row"><span class="k">Moduły</span><span class="v">15</span></div>
+        <div class="row"><span class="k">Status</span><span class="v">deweloperski</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper" id="dorobek">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="secno"><b>Co rozwijamy</b></div>
+        <h2 class="dc-akcent" style="margin-top:var(--space-lg);">Cztery środowiska pracy, 15 modułów, <em>jedno stanowisko.</em></h2>
+      </div>
+      <div class="split" style="margin-top:var(--space-lg);">
+        <div class="prose reveal">
+          <p>Danaco Console rozwijamy jako stanowisko pracy z modelami AI dla zawodowego Operatora.
+          Punktem wyjścia nie jest okno rozmowy, do którego dokłada się kolejne funkcje, ale
+          <strong>zadanie</strong> — a dla zadania dobierana jest osobna przestrzeń robocza. Wraz
+          z zadaniem zmienia się układ okien, dostępne narzędzia, historia sesji, pamięć kontekstowa
+          i sposób działania modelu.</p>
+          <p>Najwyższym poziomem organizacji pracy jest <strong>środowisko</strong>: definiuje układ
+          interfejsu, dostępne moduły, typ pracy i model nawigacji. Wewnątrz środowisk pracują
+          <strong>moduły</strong> — wyspecjalizowane obszary robocze z własnym zestawem okien
+          operacyjnych i własnym przepływem pracy.</p>
+        </div>
+        <div class="prose reveal">
+          <p>Ponad środowiskami i modułami działa warstwa <strong>funkcji globalnych</strong>:
+          postać mobilna oraz ekran zawsze widoczny. Nad wszystkim stoi zasada, którą produkt
+          egzekwuje w kodzie: <strong>odmowa nazywa brak</strong> — jeżeli czegoś nie ma, platforma
+          mówi to wprost i podaje, czego brakuje, zamiast zwracać wynik pozorny.</p>
+          <p>Warstwa wizualna produktu została opracowana w wersji 2.0 (11.08.2026) w języku
+          <em>monochromatycznej precyzji</em>: odcienie bieli w motywie jasnym, czerni w ciemnym,
+          jeden chłodny sygnał, dane krojem mono, zero dekoracji bez funkcji.</p>
+        </div>
+      </div>
+
+      <div class="section-head reveal" style="margin-top:var(--space-xl,48px);">
+        <div class="secno"><b>Środowiska</b></div>
+      </div>
+      <div class="grid grid-2" style="margin-top:var(--space-lg);">
+        <article class="area reveal">
+          <div class="area__top"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l6 6-6 6M13 6l6 6-6 6"/></svg></div>
+          <span class="tag">Wiedza, komunikacja i praca z treścią</span>
+          <h3>TalkIn</h3>
+          <p>Rozmowy z AI, praca z dokumentami, analizy, tłumaczenia, badania, raporty, współpraca wielu modeli.</p>
+        </article>
+        <article class="area reveal">
+          <div class="area__top"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l6 6-6 6M13 6l6 6-6 6"/></svg></div>
+          <span class="tag">Produktywność, organizacja i realizacja projektów</span>
+          <h3>WorkSpace</h3>
+          <p>Zarządzanie projektami, automatyzacja, prowadzenie procesów, tworzenie aplikacji biznesowych, projektowanie, praca operacyjna.</p>
+        </article>
+        <article class="area reveal">
+          <div class="area__top"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l6 6-6 6M13 6l6 6-6 6"/></svg></div>
+          <span class="tag">Programowanie</span>
+          <h3>CodeStudio</h3>
+          <p>Tworzenie oprogramowania, praca z kodem, debugowanie, wykorzystanie terminali, budowanie aplikacji, procesy developerskie.</p>
+        </article>
+        <article class="area reveal">
+          <div class="area__top"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l6 6-6 6M13 6l6 6-6 6"/></svg></div>
+          <span class="tag">Orkiestracja autonomicznej pracy ciągłej</span>
+          <h3>MultitaskingAI</h3>
+          <p>Zespół modeli i agentów w rolach; po spięciu z automatyką — pełna pętla pracy ciągłej z własnymi akcjami i harmonogramem.</p>
+        </article>
+      </div>
+
+      <div class="section-head reveal" style="margin-top:var(--space-xl,48px);">
+        <div class="secno"><b>Moduły platformy</b></div>
+      </div>
+      <ul class="dc-moduly" aria-label="Moduły platformy">
+        <li>Agents</li>
+        <li>Apps</li>
+        <li>Assistant</li>
+        <li>Automations</li>
+        <li>Browser</li>
+        <li>Design</li>
+        <li>Developer</li>
+        <li>Diagnostics</li>
+        <li>Library</li>
+        <li>Research</li>
+        <li>Roundtable</li>
+        <li>Studio</li>
+        <li>Terminal</li>
+        <li>Translate</li>
+        <li>Workspace</li>
+      </ul>
+      <p class="figure__cap">15 modułów; każdy dostępny w wybranych środowiskach.</p>
+    </div>
+  </section>
+
+  <section class="section section--paper" id="prototypy">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="secno"><b>Prototypy okien</b></div>
+        <h2 class="dc-akcent" style="margin-top:var(--space-lg);">Produkt w pracy, <em>a nie opis produktu.</em></h2>
+      </div>
+      <p class="prose" style="max-width:64ch;">Poniżej stoi 32 okien platformy —
+      <strong>działających</strong>, nie zrzutów ekranu. Zakładki się przełączają, panele rozwijają,
+      przełączniki działają. To prototypy warstwy wizualnej produktu: pokazują kształt okna i jego
+      zachowanie, nie dane z czyjejś pracy.</p>
+      <div class="dc-prototyp reveal" style="margin-top:var(--space-lg);">
+        <div>
+          <div class="dc-rodziny">
+            <button type="button" class="dc-rodzina" data-rodzina="-samodzielne" aria-pressed="true">Pełne stanowiska (3)</button>
+            <button type="button" class="dc-rodzina" data-rodzina="05-okna-srodowiska" aria-pressed="false">Środowiska (6)</button>
+            <button type="button" class="dc-rodzina" data-rodzina="05-okna-moduly" aria-pressed="false">Moduły (15)</button>
+            <button type="button" class="dc-rodzina" data-rodzina="05-okna-przeplyw" aria-pressed="false">Przepływ (3)</button>
+            <button type="button" class="dc-rodzina" data-rodzina="05-okna-platformowe" aria-pressed="false">Platformowe (4)</button>
+            <button type="button" class="dc-rodzina" data-rodzina="05-okna" aria-pressed="false">Wzorzec (1)</button>
+          </div>
+          <ul class="dc-okna" data-rodzina="-samodzielne">
+            <li><a class="dc-okno" href="prototypy/_samodzielne/Developer-CodeStudio.html" data-tytul="Developer (CodeStudio) · stanowisko Code" aria-current="true">Developer (CodeStudio) · stanowisko Code<small>Developer-CodeStudio.html</small></a></li>
+            <li><a class="dc-okno" href="prototypy/_samodzielne/MultitaskingAI.html" data-tytul="Powłoka MultitaskingAI · panel orkiestracji">Powłoka MultitaskingAI · panel orkiestracji<small>MultitaskingAI.html</small></a></li>
+            <li><a class="dc-okno" href="prototypy/_samodzielne/Research-TalkIn.html" data-tytul="Research (stanowisko: Talk/Work)">Research (stanowisko: Talk/Work)<small>Research-TalkIn.html</small></a></li>
+          </ul>
+          <ul class="dc-okna" data-rodzina="05-okna-srodowiska" hidden>
+            <li><a class="dc-okno" href="prototypy/05-okna/srodowiska/codestudio.html" data-tytul="CodeStudio (środowisko) · stanowisko Code">CodeStudio (środowisko) · stanowisko Code<small>codestudio.html</small></a></li>
+            <li><a class="dc-okno" href="prototypy/05-okna/srodowiska/mtai-izolacja-i-zespoly.html" data-tytul="Punkty izolacji na poziomie „Rola” i szablony zespołu">Punkty izolacji na poziomie „Rola” i szablony zespołu<small>mtai-izolacja-i-zespoly.html</small></a></li>
+            <li><a class="dc-okno" href="prototypy/05-okna/srodowiska/mtai-okna-rol.html" data-tytul="Okna robocze ról MultitaskingAI">Okna robocze ról MultitaskingAI<small>mtai-okna-rol.html</small></a></li>
+            <li><a class="dc-okno" href="prototypy/05-okna/srodowiska/multitaskingai.html" data-tytul="Powłoka MultitaskingAI · panel orkiestracji">Powłoka MultitaskingAI · panel orkiestracji<small>multitaskingai.html</small></a></li>
+            <li><a class="dc-okno" href="prototypy/05-okna/srodowiska/talkin.html" data-tytul="TalkIn (Studio) · stanowisko kolumnowe">TalkIn (Studio) · stanowisko kolumnowe<small>talkin.html</small></a></li>
+            <li><a class="dc-okno" href="prototypy/05-okna/srodowiska/workspace.html" data-tytul="Workspace (stanowisko)">Workspace (stanowisko)<small>workspace.html</small></a></li>
+          </ul>
+          <ul class="dc-okna" data-rodzina="05-okna-moduly" hidden>
+            <li><a class="dc-okno" href="prototypy/05-okna/moduly/agents.html" data-tytul="Agents (fabryka ekspertów) · stanowisko">Agents (fabryka ekspertów) · stanowisko<small>agents.html</small></a></li>
+            <li><a class="dc-okno" href="prototypy/05-okna/moduly/apps.html" data-tytul="Apps (Product Builder)">Apps (Product Builder)<small>apps.html</small></a></li>
+            <li><a class="dc-okno" href="prototypy/05-okna/moduly/assistant.html" data-tytul="Assistant (stanowisko, TalkIn)">Assistant (stanowisko, TalkIn)<small>assistant.html</small></a></li>
+            <li><a class="dc-okno" href="prototypy/05-okna/moduly/automations.html" data-tytul="Automations — stanowisko (Work/Code)">Automations — stanowisko (Work/Code)<small>automations.html</small></a></li>
+            <li><a class="dc-okno" href="prototypy/05-okna/moduly/browser.html" data-tytul="Browser (stanowisko, TalkIn / WorkSpace)">Browser (stanowisko, TalkIn / WorkSpace)<small>browser.html</small></a></li>
+            <li><a class="dc-okno" href="prototypy/05-okna/moduly/design.html" data-tytul="Design — stanowisko (Work/Code)">Design — stanowisko (Work/Code)<small>design.html</small></a></li>
+            <li><a class="dc-okno" href="prototypy/05-okna/moduly/developer.html" data-tytul="Developer (CodeStudio) · stanowisko Code">Developer (CodeStudio) · stanowisko Code<small>developer.html</small></a></li>
+            <li><a class="dc-okno" href="prototypy/05-okna/moduly/diagnostics.html" data-tytul="Diagnostics (CodeStudio) · stanowisko Code">Diagnostics (CodeStudio) · stanowisko Code<small>diagnostics.html</small></a></li>
+            <li><a class="dc-okno" href="prototypy/05-okna/moduly/library.html" data-tytul="Library (stanowisko: Talk/Work)">Library (stanowisko: Talk/Work)<small>library.html</small></a></li>
+            <li><a class="dc-okno" href="prototypy/05-okna/moduly/research.html" data-tytul="Research (stanowisko: Talk/Work)">Research (stanowisko: Talk/Work)<small>research.html</small></a></li>
+            <li><a class="dc-okno" href="prototypy/05-okna/moduly/roundtable.html" data-tytul="Roundtable (stanowisko)">Roundtable (stanowisko)<small>roundtable.html</small></a></li>
+            <li><a class="dc-okno" href="prototypy/05-okna/moduly/studio.html" data-tytul="Studio (stanowisko: edytor + panele)">Studio (stanowisko: edytor + panele)<small>studio.html</small></a></li>
+            <li><a class="dc-okno" href="prototypy/05-okna/moduly/terminal.html" data-tytul="Terminal (Terminal Tabs)">Terminal (Terminal Tabs)<small>terminal.html</small></a></li>
+            <li><a class="dc-okno" href="prototypy/05-okna/moduly/translate.html" data-tytul="Translate (stanowisko: źródło + panele tłumaczeń)">Translate (stanowisko: źródło + panele tłumaczeń)<small>translate.html</small></a></li>
+            <li><a class="dc-okno" href="prototypy/05-okna/moduly/workspace.html" data-tytul="Workspace (stanowisko)">Workspace (stanowisko)<small>workspace.html</small></a></li>
+          </ul>
+          <ul class="dc-okna" data-rodzina="05-okna-przeplyw" hidden>
+            <li><a class="dc-okno" href="prototypy/05-okna/przeplyw/01-okno-startowe.html" data-tytul="Okno startowe (ładowania)">Okno startowe (ładowania)<small>01-okno-startowe.html</small></a></li>
+            <li><a class="dc-okno" href="prototypy/05-okna/przeplyw/02-rejestracja-logowanie.html" data-tytul="Okno rejestracji i logowania">Okno rejestracji i logowania<small>02-rejestracja-logowanie.html</small></a></li>
+            <li><a class="dc-okno" href="prototypy/05-okna/przeplyw/03-centrum-dowodzenia.html" data-tytul="Strona główna · Centrum dowodzenia (warstwa stanowiska v2)">Strona główna · Centrum dowodzenia (warstwa stanowiska v2)<small>03-centrum-dowodzenia.html</small></a></li>
+          </ul>
+          <ul class="dc-okna" data-rodzina="05-okna-platformowe" hidden>
+            <li><a class="dc-okno" href="prototypy/05-okna/platformowe/always-on-display.html" data-tytul="Always On Display">Always On Display<small>always-on-display.html</small></a></li>
+            <li><a class="dc-okno" href="prototypy/05-okna/platformowe/konfiguracja.html" data-tytul="Okno Konfiguracji · Nakładka i wywołanie modelu (na warstwie stanowiska)">Okno Konfiguracji · Nakładka i wywołanie modelu (na warstwie stanowiska)<small>konfiguracja.html</small></a></li>
+            <li><a class="dc-okno" href="prototypy/05-okna/platformowe/mobile.html" data-tytul="Mobile (funkcja globalna)">Mobile (funkcja globalna)<small>mobile.html</small></a></li>
+            <li><a class="dc-okno" href="prototypy/05-okna/platformowe/ustawienia.html" data-tytul="Ustawienia (poziom aplikacji, warstwa stanowiska v2)">Ustawienia (poziom aplikacji, warstwa stanowiska v2)<small>ustawienia.html</small></a></li>
+          </ul>
+          <ul class="dc-okna" data-rodzina="05-okna" hidden>
+            <li><a class="dc-okno" href="prototypy/05-okna/WZORZEC-STANOWISKA.html" data-tytul="wzorzec stanowiska (Work/Code) wg katalogu 1–21">wzorzec stanowiska (Work/Code) wg katalogu 1–21<small>WZORZEC-STANOWISKA.html</small></a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="dc-pasek"><span id="dc-podpis">Developer (CodeStudio) · stanowisko Code</span><a id="dc-pelne" class="tlink" href="prototypy/_samodzielne/Developer-CodeStudio.html">Otwórz w pełnym oknie →</a></div>
+          <div class="dc-scena" data-szer="1440" data-wys="900">
+            <iframe class="dc-ramka" id="dc-ramka" loading="lazy" src="prototypy/_samodzielne/Developer-CodeStudio.html" title="Prototyp okna: Developer (CodeStudio) · stanowisko Code"></iframe>
+          </div>
+          <a class="dc-zrzut" href="prototypy/_samodzielne/Developer-CodeStudio.html"><img src="assets/img/prototypy/developer-codestudio.jpg" width="720" height="450" alt="Zrzut prototypu: Developer (CodeStudio), stanowisko Code" loading="lazy"></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper" id="platforma">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="secno"><b>Architektura wdrożenia</b></div>
+        <h2 class="dc-akcent" style="margin-top:var(--space-lg);">Model hybrydowy: <em>przetwarzanie po stronie serwera.</em></h2>
+      </div>
+      <div class="split" style="margin-top:var(--space-lg);">
+        <div class="prose reveal">
+          <p>Platforma działa w <strong>architekturze hybrydowej</strong>. Warstwa przetwarzania —
+          silnik aplikacji, baza danych, repozytorium zasobów oraz komponenty przetwarzania
+          multimediów i dokumentów — pracuje na <strong>serwerze aplikacji</strong>. Na urządzeniu
+          użytkownika instalowana jest <strong>natywna aplikacja kliencka</strong>: po uruchomieniu
+          prezentuje ekran uwierzytelniania, a po zalogowaniu pełny interfejs platformy. Komponenty
+          przetwarzania nie są instalowane po stronie klienta.</p>
+          <p>Dostępne jest również <strong>wdrożenie samodzielne</strong> — dla systemów Windows
+          i Linux — w którym warstwa przetwarzania działa lokalnie na urządzeniu użytkownika,
+          bez konieczności łączenia się z serwerem aplikacji.</p>
+        </div>
+        <div class="prose reveal">
+          <p>Praca Operatora nie opuszcza jego infrastruktury: rozmowy, pliki i historia leżą tam,
+          gdzie powstały. Producent nie pośredniczy w treści pracy.</p>
+          <p><strong>Postać mobilna</strong> i <strong>ekran zawsze widoczny</strong> są opracowane
+          jako funkcje globalne platformy — poniżej stoją ich działające prototypy. Instalki na
+          telefon dziś nie ma i nie zapowiadamy tu terminu.</p>
+        </div>
+      </div>
+      <div style="margin-top:var(--space-lg);">
+        <figure style="margin:0 0 var(--space-lg,24px);">
+          <div class="dc-pasek"><span>Always On Display</span><a class="tlink" href="prototypy/05-okna/platformowe/always-on-display.html">Otwórz w pełnym oknie →</a></div>
+          <div class="dc-scena dc-wysoka" data-szer="1100" data-wys="1500">
+            <iframe class="dc-ramka" src="prototypy/05-okna/platformowe/always-on-display.html" title="Prototyp okna: Always On Display" loading="lazy"></iframe>
+          </div>
+          <a class="dc-zrzut" href="prototypy/05-okna/platformowe/always-on-display.html"><img src="assets/img/prototypy/always-on-display.jpg" width="550" height="750" alt="Zrzut prototypu: Always On Display" loading="lazy"></a>
+        </figure>
+        <figure style="margin:0 0 var(--space-lg,24px);">
+          <div class="dc-pasek"><span>Mobile (funkcja globalna)</span><a class="tlink" href="prototypy/05-okna/platformowe/mobile.html">Otwórz w pełnym oknie →</a></div>
+          <div class="dc-scena dc-wysoka" data-szer="1100" data-wys="1500">
+            <iframe class="dc-ramka" src="prototypy/05-okna/platformowe/mobile.html" title="Prototyp okna: Mobile (funkcja globalna)" loading="lazy"></iframe>
+          </div>
+          <a class="dc-zrzut" href="prototypy/05-okna/platformowe/mobile.html"><img src="assets/img/prototypy/mobile.jpg" width="550" height="750" alt="Zrzut prototypu: Mobile (funkcja globalna)" loading="lazy"></a>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper" id="pobierz">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="secno"><b>Dostęp do platformy</b></div>
+        <h2 class="dc-akcent" style="margin-top:var(--space-lg);">Pięć postaci produktu <em>oraz pakiet serwera.</em></h2>
+      </div>
+      <div class="prose reveal" style="margin-top:var(--space-lg);max-width:64ch;">
+        <p>Wydania platformy leżą na osobnym kanale — <strong>nie na tej stronie</strong>. Tu jest
+        wykaz postaci, w których produkt się wydaje; pliki, ich rozmiary i sumy kontrolne SHA-256
+        mają jedno miejsce i jest nim kanał wydań.</p>
+      </div>
+      <div class="grid grid-2" style="margin-top:var(--space-lg);">
+        <article class="area reveal">
+          <div class="area__top"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l6 6-6 6M13 6l6 6-6 6"/></svg></div>
+          <h3>Hybryda · Windows x64</h3>
+          <p>Okno na stanowisko z procesorem Intel albo AMD. Rdzeń pracuje na serwerze wdrożenia.</p>
+        </article>
+        <article class="area reveal">
+          <div class="area__top"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l6 6-6 6M13 6l6 6-6 6"/></svg></div>
+          <h3>Hybryda · Windows ARM64</h3>
+          <p>To samo okno dla maszyn z Windows na procesorze ARM.</p>
+        </article>
+        <article class="area reveal">
+          <div class="area__top"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l6 6-6 6M13 6l6 6-6 6"/></svg></div>
+          <h3>Hybryda · Linux</h3>
+          <p>Dwie postacie pliku: samodzielny AppImage oraz pakiet dla menedżera pakietów.</p>
+        </article>
+        <article class="area reveal">
+          <div class="area__top"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l6 6-6 6M13 6l6 6-6 6"/></svg></div>
+          <h3>Natywna pełna · Linux</h3>
+          <p>Całość na jednym urządzeniu — okno, powłoka i rdzeń. Serwer nie jest potrzebny.</p>
+        </article>
+        <article class="area reveal">
+          <div class="area__top"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l6 6-6 6M13 6l6 6-6 6"/></svg></div>
+          <h3>Natywna pełna · Windows</h3>
+          <p>Odpowiednik postaci natywnej dla Windows, w jednej instalce.</p>
+        </article>
+      </div>
+      <div class="prose reveal" style="margin-top:var(--space-lg);max-width:64ch;">
+        <p>Osobno wydawany jest <strong>pakiet serwera wdrożenia</strong> — zakłada go administrator
+        na maszynie serwerowej i dopiero wtedy postacie hybrydowe mają z czym rozmawiać. Klient
+        pracujący sam na jednym komputerze bierze postać natywną pełną i serwera nie potrzebuje.</p>
+        <p><strong>Pobieranie jest chronione hasłem i na razie zastrzeżone.</strong> Po przejściu na
+        kanał wydań przeglądarka poprosi o nazwę użytkownika i hasło — nie jest to usterka i nie ma
+        tam formularza rejestracji. Poświadczenie wydaje producent:
+        <a href="mailto:support@danaco-group.pl">support@danaco-group.pl</a>.</p>
+      </div>
+      <div class="hero__actions reveal" style="margin-top:var(--space-lg);">
+        <a class="btn btn--primary" href="https://pobierz.danaco-group.pl/pobierz.html" rel="noopener">Przejdź do kanału wydań <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </section>
+<script>
+(function(){
+  var ramka=document.getElementById('dc-ramka'), podpis=document.getElementById('dc-podpis'), pelne=document.getElementById('dc-pelne');
+  function skaluj(){
+    var sceny=document.querySelectorAll('.dc-scena');
+    for(var i=0;i<sceny.length;i+=1){
+      var scena=sceny[i], r=scena.querySelector('.dc-ramka');
+      if(!r) continue;
+      var szer=parseInt(scena.getAttribute('data-szer'),10)||1440;
+      var wys=parseInt(scena.getAttribute('data-wys'),10)||900;
+      var s=scena.clientWidth/szer;
+      if(!isFinite(s)||s<=0) continue;
+      r.style.transform='scale('+s+')';
+      scena.style.height=Math.round(wys*s)+'px';
+    }
+  }
+  if(ramka&&podpis&&pelne){
+    document.addEventListener('click',function(e){
+      var a=e.target.closest?e.target.closest('.dc-okno'):null;
+      if(!a) return;
+      if(window.matchMedia('(max-width:900px)').matches) return;
+      if(e.metaKey||e.ctrlKey||e.shiftKey||e.button!==0) return;
+      e.preventDefault();
+      ramka.setAttribute('src',a.getAttribute('href'));
+      var nazwa=a.getAttribute('data-tytul')||a.textContent.trim();
+      ramka.setAttribute('title','Prototyp okna: '+nazwa);
+      podpis.textContent=nazwa;
+      pelne.setAttribute('href',a.getAttribute('href'));
+      var w=document.querySelectorAll('.dc-okno');
+      for(var i=0;i<w.length;i+=1){w[i].removeAttribute('aria-current');}
+      a.setAttribute('aria-current','true');
+      if(window.matchMedia('(max-width:960px)').matches){ramka.scrollIntoView({block:'start',behavior:'smooth'});}
+      window.setTimeout(skaluj,0);
+    });
+  }
+  var przyciski=document.querySelectorAll('.dc-rodzina');
+  function pokaz(k){
+    for(var i=0;i<przyciski.length;i+=1){przyciski[i].setAttribute('aria-pressed',przyciski[i].getAttribute('data-rodzina')===k?'true':'false');}
+    var listy=document.querySelectorAll('.dc-okna');
+    for(var j=0;j<listy.length;j+=1){listy[j].hidden=listy[j].getAttribute('data-rodzina')!==k;}
+    window.setTimeout(skaluj,0);
+  }
+  for(var k=0;k<przyciski.length;k+=1){przyciski[k].addEventListener('click',function(){pokaz(this.getAttribute('data-rodzina'));});}
+  if(przyciski.length){pokaz(przyciski[0].getAttribute('data-rodzina'));}
+  skaluj();
+  window.addEventListener('resize',skaluj);
+})();
+</script>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img class="foot-logo" src="assets/img/logo/logo_h_white.png" alt="Danaco Group" width="1796" height="300">
+        <p class="footer-lead">Polsko-estońska grupa kapitałowa. Budujemy trwałą wartość, łącząc spółki, kapitał i kompetencje w spójny organizm.</p>
+        <div class="footer-akcje">
+          <a class="footer-cta" href="kontakt.html">Napisz do nas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="footer-in" href="https://www.linkedin.com/company/danaco-group" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 11-.01-4.13 2.06 2.06 0 01.01 4.13zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg><span>LinkedIn</span></a>
+        </div>
+      </div>
+      <div class="footer-links">
+      <div><p class="footer-h">O grupie</p><ul>
+        <li><a href="o-nas.html">O grupie</a></li>
+        <li><a href="o-nas.html#kim-jestesmy">Kim jesteśmy</a></li>
+        <li><a href="o-nas.html#misja">Misja i wartości</a></li>
+        <li><a href="historia.html">Historia i obecność</a></li>
+        <li><a href="o-nas.html#etyka">Etyka biznesu</a></li>
+        <li><a href="zrownowazony-rozwoj.html">Zrównoważony rozwój</a></li>
+      </ul></div>
+      <div><p class="footer-h">Działalność</p><ul>
+        <li><a href="obszary.html">Obszary działalności</a></li>
+        <li><a href="obszary.html#hotelarstwo">Imperis Hotels</a></li>
+        <li><a href="obszary.html#technologia">Danaco Core</a></li>
+        <li><a href="obszary.html#nieruchomosci">Real Estates</a></li>
+        <li><a href="inwestycje.html">Inwestycje</a></li>
+        <li><a href="aktualnosci.html">Aktualności</a></li>
+      </ul></div>
+      <div><p class="footer-h">Struktura</p><ul>
+        <li><a href="struktura.html">Struktura grupy</a></li>
+        <li><a href="struktura.html#przywodztwo">Przywództwo i zarządzanie</a></li>
+        <li><a href="struktura.html#powiazania">Powiązania i zależności</a></li>
+        <li><a href="struktura.html#lad">Ład korporacyjny</a></li>
+        <li><a href="struktura.html#dyscyplina">Dyscyplina korporacyjna</a></li>
+        <li><a href="zespol.html">Zespół</a></li>
+      </ul></div>
+      <div><p class="footer-h">Informacje</p><ul>
+        <li><a href="kariera.html">Rekrutacja</a></li>
+        <li><a href="kariera.html#rozwoj">Kariera i rozwój</a></li>
+        <li><a href="dokumenty/regulamin.html">Polityka prawna</a></li>
+        <li><a href="dokumenty/polityka-prywatnosci.html">Polityka prywatności</a></li>
+        <li><a href="dokumenty/polityka-cookies.html">Cookies</a></li>
+        <li><a href="aktualnosci.html#subskrypcja">Subskrybuj</a></li>
+        <li><a href="kontakt.html">Kontakt</a></li>
+      </ul></div>
+      </div><!-- /.footer-links -->
+    </div>
+
+    <div class="footer-spolki">
+      <div class="footer-spolka">
+        <p class="footer-spolka__nazwa">Danaco Holding Group sp. z o.o.</p>
+        <p class="footer-spolka__rola">Holding operacyjny · Polska</p>
+        <dl class="footer-dane">
+          <div><dt>Siedziba</dt><dd>ul. J. Hallera 81, 43-400 Cieszyn</dd></div>
+          <div><dt>KRS</dt><dd>0000882447 · Sąd Rejonowy w Bielsku-Białej, VIII Wydział Gospodarczy KRS</dd></div>
+          <div><dt>NIP</dt><dd>548 273 48 02</dd></div>
+          <div><dt>REGON</dt><dd>388115432</dd></div>
+          <div><dt>Kapitał zakładowy</dt><dd>555&nbsp;000,00&nbsp;zł</dd></div>
+        </dl>
+      </div>
+      <div class="footer-spolka">
+        <p class="footer-spolka__nazwa">Danaco Investment EstCo OÜ</p>
+        <p class="footer-spolka__rola">Spółka apex · Estonia</p>
+        <dl class="footer-dane">
+          <div><dt>Siedziba</dt><dd>Tallinn, Estonia</dd></div>
+          <div><dt>Rejestr</dt><dd>16369428</dd></div>
+          <div><dt>Kapitał</dt><dd>10&nbsp;000&nbsp;EUR</dd></div>
+          <div><dt>Rola</dt><dd>kapitał i kierunek strategiczny grupy</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="footer-legal">
+      <span>© <span data-year>2026</span> Danaco Holding Group sp. z o.o. · Znak słowno-graficzny zastrzeżony ®</span>
+      <a class="footer-gora" href="#main">Do góry <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js?v=20260901" defer></script>
+</body>
+</html>

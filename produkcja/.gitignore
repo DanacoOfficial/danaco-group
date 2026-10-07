@@ -1,0 +1,59 @@
+# ─── OS / system files ─────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# ─── OneDrive sync conflicts ──────────────────────────────────
+*-PC-ADMIN*
+*-Konflikt-*
+*-Conflict-*
+
+# ─── IDE / editor ─────────────────────────────────────────────
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+.cursor/
+
+# ─── Tymczasowe i kopie zapasowe ──────────────────────────────
+*~
+*.bak
+*.swp
+*.tmp
+*.log
+*.orig
+
+# ─── Node / build (na przyszłość) ─────────────────────────────
+node_modules/
+dist/
+build/
+.cache/
+.parcel-cache/
+
+# ─── Python (skrypty pomocnicze) ──────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# ─── Sekrety / konfiguracja lokalna ───────────────────────────
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+
+# ─── Lokalne backupy folderu _backups/ ────────────────────────
+_backups/
+
+# ─── Zbędne pliki źródłowe pozostawione w katalogu ────────────
+# (Te dwa duże JPG to materiały do dalszej obróbki — nie wchodzą
+# w skład publikowanej strony. Trzymaj poza repo lub przenieś.)
+# dn_portret_druk_kolor*.jpg
+# o-mnie-v4.jpg

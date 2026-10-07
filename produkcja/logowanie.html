@@ -1,0 +1,68 @@
+﻿<!DOCTYPE html>
+<html lang="pl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logowanie | Danaco Group</title>
+<meta name="description" content="Panel logowania Danaco Group.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F6F3EC">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@200,300,400,500,600,700&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/Brinnan-Black.woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/styles.css?v=20260602f">
+<style>
+  body { background: linear-gradient(180deg, var(--cream) 0%, var(--paper) 70%); min-height: 100vh; display: flex; flex-direction: column; }
+  .auth-wrap { flex: 1; display: grid; place-items: center; padding: clamp(80px,12vh,140px) var(--space-md) var(--space-2xl); }
+  .auth-card { width: 100%; max-width: 440px; background: var(--paper); border: 1px solid var(--line); padding: clamp(32px,4vw,48px); }
+  .auth-card .brand { display: flex; justify-content: center; margin-bottom: var(--space-xl); }
+  .auth-card .brand img { height: 32px; }
+  .auth-card h1 { font-size: 1.7rem; text-align: center; font-weight: 300; }
+  .auth-sub { text-align: center; color: var(--ink-muted); font-size: var(--fs-small); margin: 10px 0 var(--space-xl); }
+  .auth-row { display: flex; justify-content: space-between; align-items: center; font-size: var(--fs-small); margin-bottom: var(--space-md); }
+  .auth-row a { color: var(--gold); }
+  .auth-card .btn { width: 100%; }
+  .check-inline { display:flex; align-items:center; gap:8px; color: var(--ink-muted); text-transform:none; letter-spacing:0; }
+  .check-inline input { width:17px; height:17px; min-height:auto; }
+  .auth-foot { text-align: center; margin-top: var(--space-lg); font-size: var(--fs-small); }
+</style>
+</head>
+<body>
+
+<div class="auth-wrap">
+  <div>
+    <div class="auth-card">
+      <a class="brand" href="index.html" aria-label="Danaco Group — strona główna"><img src="assets/img/logo/horizontal.png" alt="Danaco Group"></a>
+      <h1>Zaloguj się</h1>
+      <p class="auth-sub">Dostęp do panelu Danaco Group</p>
+
+      <form data-demo>
+        <div class="field">
+          <label for="login-email">Adres e-mail</label>
+          <input id="login-email" type="email" name="email" autocomplete="username" placeholder="imie@danaco-group.pl" required>
+        </div>
+        <div class="field">
+          <label for="login-pass">Hasło</label>
+          <input id="login-pass" type="password" name="password" autocomplete="current-password" placeholder="••••••••" required>
+        </div>
+        <div class="auth-row">
+          <label class="check-inline"><input type="checkbox" name="remember"> Zapamiętaj mnie</label>
+          <a href="#">Nie pamiętasz hasła?</a>
+        </div>
+        <button class="btn btn--primary" type="submit">Zaloguj się</button>
+        <p data-form-note hidden role="status" tabindex="-1" style="margin-top:var(--space-md); text-align:center; color:var(--ink-muted); font-size:var(--fs-small);">Ekran demonstracyjny — logika logowania zostanie podłączona na etapie wdrożenia.</p>
+      </form>
+
+      <hr class="gold-rule" style="margin:var(--space-lg) 0;">
+      <p style="text-align:center; font-size:var(--fs-caption); color:var(--ink-muted);">Dostęp na wniosek — <a href="kontakt.html">formularz kontaktowy</a></p>
+    </div>
+    <p class="auth-foot"><a href="index.html" class="tlink" style="font-size:1.1rem;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate(180deg);"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Powrót na stronę główną</a></p>
+  </div>
+</div>
+
+<script src="assets/js/main.js?v=20260602f" defer></script>
+</body>
+</html>

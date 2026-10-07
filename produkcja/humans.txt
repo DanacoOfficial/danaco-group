@@ -1,0 +1,25 @@
+/* TEAM */
+
+  Założyciel · Prezes:      Dariusz Naharnowicz
+  Lokalizacja:              Cieszyn / Tallinn
+
+/* THANKS */
+
+  Wzorce projektowe:        Kulczyk Investments, Accor Group
+  Typografia:               Manrope, Fraunces, JetBrains Mono (Google Fonts)
+                            Brinnan Black (font marki, prawa zakupione)
+
+/* SITE */
+
+  Last update:              2026
+  Language:                 Polish
+  Doctype:                  HTML5
+  IDE:                      VS Code
+
+/* DANE REJESTROWE */
+
+  Operator:                 Danaco Holding Group sp. z o.o.
+  Adres:                    ul. gen. J. Hallera 81, 43-400 Cieszyn
+  KRS:                      0000882447
+  NIP:                      548 273 48 02
+  REGON:                    388115432

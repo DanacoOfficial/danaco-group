@@ -1,0 +1,20 @@
+# Reguły przekierowań — Netlify / Cloudflare Pages
+# Format: <from> <to> <status>
+
+# Wymuś www jako kanoniczne
+https://danaco-group.pl/*    https://www.danaco-group.pl/:splat    301!
+
+# Stare ścieżki bez .html → z .html (gdyby kiedyś ktoś linkował bez)
+/o-grupie                    /o-grupie.html                         301
+/struktura                   /struktura.html                        301
+/obszary                     /obszary.html                          301
+/inwestycje                  /inwestycje.html                       301
+/aktualnosci                 /aktualnosci.html                      301
+/kontakt                     /kontakt.html                          301
+/kariera                     /kariera.html                          301
+/redakcja                    /redakcja.html                         301
+/zrownowazony-rozwoj         /zrownowazony-rozwoj.html              301
+/logowanie                   /logowanie.html                        301
+
+# 404 fallback (Netlify automatycznie obsłuży 404.html w root, ale jawnie)
+/*                           /404.html                              404

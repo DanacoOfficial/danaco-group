@@ -1,0 +1,24 @@
+# robots.txt — danaco-group.pl
+# Polityka: pełna indeksacja podstron publicznych; brak indeksacji panelu logowania.
+
+User-agent: *
+Allow: /
+Disallow: /logowanie.html
+
+# Wyszukiwarki AI — explicite dozwolone (treści wizerunkowe grupy)
+User-agent: GPTBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://www.danaco-group.pl/sitemap.xml

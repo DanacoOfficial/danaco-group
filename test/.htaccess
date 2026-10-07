@@ -1,0 +1,133 @@
+# UWAGA: ten plik NIE DZIALA na obecnej infrastrukturze.
+# Witryne obsluguja nginx (danaco-web) i Caddy (danaco-system); Caddy dodatkowo ukrywa
+# ten plik przed serwowaniem. Zapis zostaje wylacznie na wypadek przeniesienia witryny
+# na hosting obslugujacy te skladnie. Zrodlem prawdy dla naglowkow sa konfiguracje
+# serwerow, nie ten plik. Tresc polityki zsynchronizowano 02.09.2026 z wersja
+# sprawdzona w trybie raportujacym na 25 stronach (zero naruszen).
+# ═══════════════════════════════════════════════════════════════════════
+# DANACO GROUP — Apache .htaccess
+# Hosting docelowy: Apache 2.4+ z mod_rewrite, mod_headers, mod_deflate,
+# mod_expires (standard cPanel / nazwa.pl / home.pl / Hostinger / OVH).
+# ═══════════════════════════════════════════════════════════════════════
+
+# ─── Domyślna strona ────────────────────────────────────────────────────
+DirectoryIndex index.html
+
+# ─── Strona 404 ─────────────────────────────────────────────────────────
+ErrorDocument 404 /404.html
+
+# ─── Wyłącz listowanie katalogów ───────────────────────────────────────
+Options -Indexes
+Options +FollowSymLinks
+
+# ─── HTTPS + canonical domain (www) ────────────────────────────────────
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Wymuś HTTPS
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L,NE]
+
+  # Wymuś www (canonical w sitemap = www.danaco-group.pl)
+  RewriteCond %{HTTP_HOST} ^danaco-group\.pl$ [NC]
+  RewriteRule ^(.*)$ https://www.danaco-group.pl/$1 [R=301,L,NE]
+
+  # Usuń końcowy slash dla plików .html  (np. /kontakt.html/ → /kontakt.html)
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+  # Pretty URL: /kontakt → /kontakt.html  (opcjonalnie — odkomentuj jeśli chcesz)
+  # RewriteCond %{REQUEST_FILENAME} !-f
+  # RewriteCond %{REQUEST_FILENAME} !-d
+  # RewriteRule ^([^\.]+)$ $1.html [L]
+</IfModule>
+
+# ─── Security headers ───────────────────────────────────────────────────
+<IfModule mod_headers.c>
+  # Wymuś przeglądarki do używania HTTPS przez następne 2 lata
+  Header always set Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+
+  # Zabezpieczenia ramek (clickjacking)
+  Header always set X-Frame-Options "SAMEORIGIN"
+
+  # MIME-sniffing protection
+  Header always set X-Content-Type-Options "nosniff"
+
+  # Referrer policy (chroń URL referer przed wyciekiem)
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+  # Permissions Policy (wyłącz nieużywane API przeglądarki)
+  Header always set Permissions-Policy "accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), usb=(), xr-spatial-tracking=()"
+
+  # Content Security Policy (zachowawczo — pozwala na Google Fonts + inline style/script)
+  # UWAGA: dostosuj jeśli kiedyś dojdzie Google Analytics / inny tracker.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; frame-src 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'"
+
+  # Usuń ujawnianie wersji serwera
+  Header unset X-Powered-By
+  Header unset Server
+</IfModule>
+
+# ─── Kompresja gzip/deflate ────────────────────────────────────────────
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript
+  AddOutputFilterByType DEFLATE application/javascript application/xml application/json application/xhtml+xml application/rss+xml application/atom+xml
+  AddOutputFilterByType DEFLATE image/svg+xml font/ttf font/otf application/x-font-ttf
+</IfModule>
+
+# ─── Cache-Control / Expires ───────────────────────────────────────────
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault                                "access plus 1 month"
+
+  # HTML — krótki cache, bo treść się zmienia
+  ExpiresByType text/html                       "access plus 0 seconds"
+
+  # CSS / JS — średni cache (uderzaj cache-busting przez ?v=... gdy zmiana)
+  ExpiresByType text/css                        "access plus 1 week"
+  ExpiresByType application/javascript          "access plus 1 week"
+  ExpiresByType text/javascript                 "access plus 1 week"
+
+  # Fonty — długi cache
+  ExpiresByType font/woff2                      "access plus 1 year"
+  ExpiresByType font/woff                       "access plus 1 year"
+  ExpiresByType font/otf                        "access plus 1 year"
+  ExpiresByType application/font-woff2          "access plus 1 year"
+
+  # Obrazy — długi cache
+  ExpiresByType image/jpeg                      "access plus 1 month"
+  ExpiresByType image/png                       "access plus 1 month"
+  ExpiresByType image/webp                      "access plus 1 month"
+  ExpiresByType image/svg+xml                   "access plus 1 month"
+  ExpiresByType image/x-icon                    "access plus 1 year"
+
+  # Pliki tekstowe — krótki cache
+  ExpiresByType text/xml                        "access plus 1 day"
+  ExpiresByType application/json                "access plus 1 hour"
+  ExpiresByType text/plain                      "access plus 1 day"
+</IfModule>
+
+# ─── Charset domyślnie UTF-8 ───────────────────────────────────────────
+AddDefaultCharset UTF-8
+AddCharset UTF-8 .html .css .js .json .xml .txt
+
+# ─── MIME types (gdy hosting nie zna nowszych rozszerzeń) ──────────────
+<IfModule mod_mime.c>
+  AddType image/webp                            .webp
+  AddType image/svg+xml                         .svg
+  AddType font/woff2                            .woff2
+  AddType font/woff                             .woff
+  AddType application/manifest+json             .webmanifest
+</IfModule>
+
+# ─── Blokuj dostęp do plików konfiguracyjnych ──────────────────────────
+<FilesMatch "^\.(htaccess|htpasswd|gitignore|env|git)">
+  Require all denied
+</FilesMatch>
+<FilesMatch "\.(md|log|bak|orig|tmp)$">
+  Require all denied
+</FilesMatch>
+
+# ─── Blokuj dostęp do folderu .git/ ────────────────────────────────────
+RedirectMatch 404 /\.git

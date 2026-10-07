@@ -1,0 +1,38 @@
+# Nagłówki HTTP — Netlify / Cloudflare Pages
+# Składnia: ścieżka, potem wcięte pary "Nagłówek: wartość"
+
+/*
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=()
+  Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; script-src 'self'; connect-src 'self' https:; frame-ancestors 'self'; base-uri 'self'; form-action 'self';
+
+# HTML — bez cache (zawartość zmienna)
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Strona główna
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+# CSS / JS — średni cache
+/assets/css/*
+  Cache-Control: public, max-age=604800
+/assets/js/*
+  Cache-Control: public, max-age=604800
+
+# Fonty — długi cache (immutable bo nie zmieniają się bez nowej nazwy)
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Obrazy — średni cache
+/assets/img/*
+  Cache-Control: public, max-age=2592000
+
+# Favicon i manifest — średni cache
+/favicon.ico
+  Cache-Control: public, max-age=31536000
+/site.webmanifest
+  Cache-Control: public, max-age=604800

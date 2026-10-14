@@ -1,0 +1,9 @@
+#!/bin/bash
+# deploy/steps/build ŹRÓDŁO WYJŚCIE — wydanie danaco-group: witryna statyczna (bez budowy), stosy compose i narzędzia.
+set -euo pipefail
+ZRODLO=$1 WYJSCIE=$2
+mkdir -p "$WYJSCIE/apps/group" "$WYJSCIE/tools"
+cp -a "$ZRODLO/apps/group/www" "$WYJSCIE/apps/group/www"
+cp -a "$ZRODLO/tools/group" "$WYJSCIE/tools/group"
+cp -a "$ZRODLO/deploy" "$WYJSCIE/deploy"
+printf '%s\n' "${DANACO_RELEASE:?}" >"$WYJSCIE/VERSION"

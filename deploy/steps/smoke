@@ -1,0 +1,30 @@
+#!/bin/bash
+# deploy/steps/smoke KATALOG_WYDANIA — kontrola staging danaco-group (S-3 B): strona główna i 404 obecne, każdy
+# lokalny odnośnik href/src w plikach HTML wskazuje istniejący plik, pliki compose poprawne składniowo.
+set -euo pipefail
+W=$1
+WWW=$W/apps/group/www
+[ -s "$WWW/index.html" ] && [ -s "$WWW/404.html" ] || { echo "smoke danaco-group: brak index.html albo 404.html" >&2; exit 1; }
+python3 - "$WWW" <<'PY'
+import pathlib, re, sys
+www = pathlib.Path(sys.argv[1]); braki = []
+# /_o.js podaje Caddy (snippet danaco-pomiar); prototypy/zasoby to fragmenty HTML do wklejenia, nie strony.
+POMIN_CELE = {'/_o.js'}
+for html in www.rglob('*.html'):
+    if html.relative_to(www).parts[:2] == ('prototypy', 'zasoby'):
+        continue
+    for odn in re.findall(r'(?:href|src)="(/[^"#?]*)"', html.read_text(encoding='utf-8', errors='replace')):
+        if odn in POMIN_CELE:
+            continue
+        cel = www / odn.lstrip('/')
+        if not (cel.exists() or cel.with_suffix('.html').exists() or (cel / 'index.html').exists()):
+            braki.append(f"{html.relative_to(www)} → {odn}")
+if braki:
+    print("smoke danaco-group: brakujące cele odnośników:\n  " + "\n  ".join(sorted(set(braki))[:40]), file=sys.stderr)
+    sys.exit(1)
+print("smoke danaco-group: odnośniki lokalne kompletne")
+PY
+docker compose -f "$W/deploy/group-cloud/docker-compose.yml" -f "$W/deploy/group-cloud/docker-compose.override.yml" \
+	--env-file /dev/null config --quiet --no-interpolate
+docker compose -f "$W/deploy/group-office/docker-compose.yml" config --quiet --no-interpolate
+echo "smoke danaco-group: compose chmury i biura poprawne"

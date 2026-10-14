@@ -1,0 +1,12 @@
+name: danaco-collabora
+services:
+  collabora:
+    image: collabora/code:26.04.2.4.1@sha256:1f864ce3f0c49e867787b6dd303bd6ba989542d3023f6809df558eafd04c1b97
+    container_name: danaco-collabora
+    restart: unless-stopped
+    env_file: /etc/danaco/secrets/danaco-group/collabora/collabora.env
+    ports:
+      - "127.0.0.1:9980:9980"
+    volumes:
+      # Klucz dowodu WOPI (proof key): Nextcloud weryfikuje nim podpis żądań Collabory.
+      - /etc/danaco/secrets/danaco-group/collabora/proof_key:/etc/coolwsd/proof_key:ro

@@ -1,4 +1,4 @@
-# repositories/danaco-group — monorepo projektu danaco-group
+# danaco-group/repository — monorepo projektu danaco-group
 
 ## Cel
 Jedno repozytorium git projektu `danaco-group` (standard katalogów rozdz. 8) = GitHub `DanacoGroup/danaco-group` (prywatne,

@@ -1,4 +1,4 @@
-# repositories/danaco-group/tools — narzędzia pracy z projektem
+# danaco-group/repository/tools — narzędzia pracy z projektem
 
 ## Cel
 Katalog `tools/` monorepo `danaco-group`: narzędzia pracy z projektem (skrypty administracyjne, budowy, kopii, kontroli), nie są częścią wydania usług.

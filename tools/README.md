@@ -9,7 +9,7 @@ Sesje Danaco Agent i administrator.
 ## Wykaz
 | Plik/katalog | Rola | Kto tworzy | Trwały |
 |---|---|---|---|
-| `README.md` | ten opis | Danaco Agent (pakiet uzupełnienia luk: README katalogów funkcjonalnych) | tak |
+| `README.md` | ten opis | Danaco Agent (G3) | tak |
 | `group/` | produkt `group`: `cloud/` | sesje rozwoju | tak |
 
 ## Sprzątanie

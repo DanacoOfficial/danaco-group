@@ -1,5 +1,5 @@
 #!/bin/bash
-# deploy/steps/smoke KATALOG_WYDANIA — kontrola staging danaco-group (wariant bez stałej usługi staging): strona główna i 404 obecne, każdy
+# deploy/steps/smoke KATALOG_WYDANIA — kontrola staging danaco-group (S-3 B): strona główna i 404 obecne, każdy
 # lokalny odnośnik href/src w plikach HTML wskazuje istniejący plik, pliki compose poprawne składniowo.
 set -euo pipefail
 W=$1

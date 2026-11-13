@@ -3,7 +3,7 @@
    ----------------------------------------------------------------------------
    Wyłącznie żetony semantyczne z 03-zetony/zetony.css. Zero wartości zaszytych.
    Każdy komponent interaktywny ma stany: spoczynek · najechanie · naciśnięcie ·
-   fokus · wybrany · ładowanie · błąd. Zasada „zero blokad”: żaden wariant nie odbiera
+   fokus · wybrany · ładowanie · błąd. ADL-017: żaden wariant nie odbiera
    klikalności — niegotowość komunikuje się opisem albo komunikatem.
    Stan nigdy samym kolorem — komponent stanu niesie ikonę albo etykietę.
    ============================================================================ */
@@ -333,7 +333,7 @@ select.dn-pole-kontrolka { padding-right: var(--dn-od-6); cursor: pointer; }
 }
 
 /* ==========================================================================
-   KROPKA SYGNAŁU — element sygnaturowy (praca w tle; rozstrzygnięcie luki dotyczącej kropki sygnału)
+   KROPKA SYGNAŁU — element sygnaturowy (praca w tle; L-P-16)
    ========================================================================== */
 .dn-kropka {
   display: inline-block;
@@ -433,7 +433,7 @@ select.dn-pole-kontrolka { padding-right: var(--dn-od-6); cursor: pointer; }
 .dn-karta--klikalna:active { transform: translateY(0); }
 .dn-karta--wybrana { border-color: var(--dn-sygnal-obrys); background: var(--dn-sygnal-tlo); }
 
-/* KARTA ŚRODOWISKA (strefa 1) — wejście do środowiska.
+/* KARTA ŚRODOWISKA (E1, strefa 1) — wejście do środowiska.
    Spoczynek bez sygnału; najechanie/aktywność: wstęga górna 2 px. */
 .dn-karta-srodowiska {
   position: relative;
@@ -490,7 +490,7 @@ select.dn-pole-kontrolka { padding-right: var(--dn-od-6); cursor: pointer; }
   max-width: 44ch;
 }
 
-/* KAFEL KOMPONENTU WŁASNEGO (strefa 2) — budowanie, krój bazowy */
+/* KAFEL KOMPONENTU WŁASNEGO (E1, strefa 2) — budowanie, krój bazowy */
 .dn-kafel {
   display: flex;
   align-items: center;
@@ -591,7 +591,7 @@ select.dn-pole-kontrolka { padding-right: var(--dn-od-6); cursor: pointer; }
   background: var(--dn-kropka);
 }
 
-/* Pas kart sesji — mechanika zakładek + wskaźnik pracy w tle */
+/* Pas kart sesji (E2) — mechanika zakładek + wskaźnik pracy w tle */
 .dn-karty-sesji {
   display: flex;
   align-items: stretch;
@@ -691,7 +691,7 @@ select.dn-pole-kontrolka { padding-right: var(--dn-od-6); cursor: pointer; }
 }
 .dn-pasek-prawa { margin-left: auto; display: flex; align-items: center; gap: var(--dn-od-1); }
 
-/* Listwa ustawień (strefa 3) — najniższa masa */
+/* Listwa ustawień (E1, strefa 3) — najniższa masa */
 .dn-listwa {
   display: flex;
   align-items: center;
@@ -718,7 +718,7 @@ select.dn-pole-kontrolka { padding-right: var(--dn-od-6); cursor: pointer; }
 .dn-listwa-pozycja:hover { background: var(--dn-hover); color: var(--dn-tekst); }
 
 /* ==========================================================================
-   BOCZNA NAWIGACJA MODUŁÓW
+   BOCZNA NAWIGACJA MODUŁÓW (E2)
    ========================================================================== */
 .dn-boczna {
   width: var(--dn-wym-boczna);
@@ -771,7 +771,7 @@ select.dn-pole-kontrolka { padding-right: var(--dn-od-6); cursor: pointer; }
 .dn-boczna-pozycja > svg { width: var(--dn-wym-ikona); height: var(--dn-wym-ikona); flex: none; }
 
 /* ==========================================================================
-   WPIS OKNA KOMUNIKACJI — dziewięciu nadawców (rozstrzygnięcie luki dotyczącej wpisów okna komunikacji)
+   WPIS OKNA KOMUNIKACJI — dziewięciu nadawców (rozstrzygnięcie L-P-28)
    --------------------------------------------------------------------------
    Zasada: wspólne tło powierzchni; rozróżnienie niesie ZAWSZE komplet:
    ikona w medalionie + etykieta nadawcy + klasa semantyczna krawędzi.
@@ -862,7 +862,7 @@ select.dn-pole-kontrolka { padding-right: var(--dn-od-6); cursor: pointer; }
 }
 
 /* ==========================================================================
-   MONITOR WYKONANIA · KOLEJKA KROKÓW
+   MONITOR WYKONANIA · KOLEJKA KROKÓW (E3, E5)
    ========================================================================== */
 .dn-postep {
   display: flex;
@@ -889,7 +889,7 @@ select.dn-pole-kontrolka { padding-right: var(--dn-od-6); cursor: pointer; }
   white-space: nowrap;
 }
 
-/* Kolejka kroków — trzy wyjścia weryfikacji (rozstrzygnięcie luki dotyczącej wyjść weryfikacji):
+/* Kolejka kroków — trzy wyjścia weryfikacji (rozstrzygnięcie L-P-33):
    poprawny → zieleń · błędy + licznik obiegów → bursztyn · zdarzenie
    nieoczekiwane → czerwień + wstrzymanie kolejki. Zawsze ikona + etykieta. */
 .dn-kolejka { display: flex; flex-direction: column; }
@@ -1121,7 +1121,7 @@ select.dn-pole-kontrolka { padding-right: var(--dn-od-6); cursor: pointer; }
 .dn-pusty-stan-opis { max-width: 40ch; font-size: var(--dn-fs-sm); }
 
 /* ==========================================================================
-   POLE WPISYWANIA PROMPTU — grot ❯ jako sygnatura wejścia
+   POLE WPISYWANIA PROMPTU (E3) — grot ❯ jako sygnatura wejścia
    ========================================================================== */
 .dn-prompt {
   display: grid;
@@ -1169,7 +1169,7 @@ select.dn-pole-kontrolka { padding-right: var(--dn-od-6); cursor: pointer; }
 }
 
 /* ==========================================================================
-   ALWAYS ON DISPLAY — pływający awatar
+   ALWAYS ON DISPLAY — pływający awatar (E12)
    ========================================================================== */
 .dn-aod {
   position: fixed;

@@ -14,7 +14,7 @@
       "jednostka bazowa 4 px",
       "oba motywy rownoprawne — definiowane osobno",
       "stan nigdy samym kolorem",
-      "zero blokad (ADL-017)",
+      "zero blokad",
       "WCAG 2.1 AA na wejsciu",
       "zakaz #000000; #FFFFFF wylacznie jako powierzchnia kart i tekst na atramencie"
     ]
@@ -252,7 +252,7 @@
     "prefers-reduced-motion": "wszystko skraca sie do 0,01 ms; tetno kropki zastepuje pierscien statyczny"
   },
   "wymiary": {
-    "_gestosc": "zwarta (kokpit) — rozstrzygniecie L-P-13",
+    "_gestosc": "zwarta (kokpit) — rozstrzygnięcie luki gęstości wymiarów",
     "--dn-wym-kontrolka": "32px",
     "--dn-wym-ikonowy": "32px",
     "--dn-wym-pasek": "48px",
@@ -304,7 +304,7 @@
     "--dn-tresc-max": "1200px",
     "--dn-siatka-kolumny": "12",
     "--dn-siatka-przerwa": "24px",
-    "_uwaga": "zamkniecie luk L-P-11 i L-P-12"
+    "_uwaga": "zamknięcie luk dotyczących siatki i punktów łamania"
   },
   "warstwy": {
     "--dn-z-podloga": 0,
@@ -318,12 +318,12 @@
     "--dn-z-tooltip": 1100,
     "--dn-z-aod": 1200,
     "--dn-z-centrum-polecen": 1300,
-    "_uwaga": "zamkniecie luki L-P-10"
+    "_uwaga": "zamknięcie luki dotyczącej warstw"
   },
   "gradienty": {
     "--dn-grad-atrament": "linear-gradient(180deg, #2A2A2A, #131313)",
     "--dn-grad-sygnal": "linear-gradient(135deg, #5C8CEC, #2457C9)",
-    "_zakres": "awatary bez zdjecia, rdzen AOD, grafiki brandowe; NIGDY tla przyciskow, kart i sekcji (zamkniecie luki L-P-09)"
+    "_zakres": "awatary bez zdjecia, rdzen AOD, grafiki brandowe; NIGDY tla przyciskow, kart i sekcji (zamknięcie luki dotyczącej gradientów)"
   },
   "cienie": {
     "jasny": {

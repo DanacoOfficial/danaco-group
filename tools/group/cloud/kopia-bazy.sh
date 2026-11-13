@@ -7,7 +7,7 @@
 # Odtworzenie bazy: docker exec -i danaco-group-cloud-db-1 pg_restore -U nextcloud -d nextcloud --clean --if-exists < PLIK
 #   (przed odtworzeniem: docker exec -u www-data danaco-group-cloud-app-1 php occ maintenance:mode --on)
 set -euo pipefail
-KAT="${KAT:-/danaco-server/danaco-projects/danaco-group/environments/production/data/cloud/kopie}"
+KAT="${KAT:-/srv/projects/danaco-group/environments/production/data/cloud/kopie}"
 DB=danaco-group-cloud-db-1
 APP=danaco-group-cloud-app-1
 DZIEN="$(LC_ALL=C date -u +%a)"

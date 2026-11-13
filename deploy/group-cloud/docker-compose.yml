@@ -43,7 +43,7 @@ services:
       TRUSTED_PROXIES: 172.16.0.0/12
     volumes:
       - cloud_html:/var/www/html
-      - /danaco-server/danaco-projects/danaco-group/environments/production/data/cloud/files:/var/www/html/data
+      - /srv/projects/danaco-group/environments/production/data/cloud/files:/var/www/html/data
 volumes:
   cloud_db:
   cloud_redis:

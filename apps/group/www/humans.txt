@@ -1,6 +1,7 @@
 /* TEAM */
 
   Założyciel · Prezes:      Dariusz Naharnowicz
+  Twórca Danaco Nurt:       Dariusz Naharnowicz
   Lokalizacja:              Cieszyn / Tallinn
 
 /* THANKS */

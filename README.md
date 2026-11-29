@@ -5,6 +5,8 @@
 </picture>
 </p>
 
+> **About.** Danaco Group: the Danaco Group website (monorepo). Part of [Danaco Official](https://github.com/DanacoOfficial), owned by Danaco Holding Group sp. z o.o. The documentation below is written in Polish.
+
 # danaco-group/repository — monorepo projektu danaco-group
 
 ## Cel

@@ -27,7 +27,7 @@ Danaco Group began in 2011 with everyday work in the hotels of Cieszyn Silesia. 
 
 | More from the group | |
 |---|---|
-| **AI at work** | [Danaco Too](https://github.com/DanacoOfficial/danaco-too) · [Danaco Pilot](https://github.com/DanacoOfficial/danaco-pilot) · [Nexus Pulse](https://github.com/DanacoOfficial/danaco-nexus-pulse) |
+| **AI at work** | [Danaco Too](https://github.com/DanacoOfficial/danaco-too) · [Danaco Pilot](https://github.com/DanacoOfficial/danaco-pilot) · [Nexus Ziko](https://github.com/DanacoOfficial/danaco-nexus-ziko) |
 | **Law** | [Danaco Core](https://github.com/DanacoOfficial/danaco-core) · [Danaco LEX](https://github.com/DanacoOfficial/danaco-lex) · [Danaco LEX Institutions](https://github.com/DanacoOfficial/danaco-lex-instytucje) |
 | **Hotels** | [Danaco Hotels](https://github.com/DanacoOfficial/danaco-hotels) |
 | **Communication and web** | [Danaco Mail](https://github.com/DanacoOfficial/danaco-mail) · [Danaco Lynx](https://github.com/DanacoOfficial/danaco-lynx) · [Danaco AiO](https://github.com/DanacoOfficial/danaco-aio) |

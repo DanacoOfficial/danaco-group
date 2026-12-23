@@ -3,13 +3,13 @@
 # https://github.com/DanacoOfficial | support@danaco-group.pl
 #
 # Module:           .github/CODEOWNERS
-# Responsibility:   Assigns code owners for the review of pull requests.
+# Responsibility:   Names the code owners; the rules of the repository do not require their review or approval of a pull request.
 # Dependencies:     none
 # Author:           Danaco Official
 # Version:          0.1.0, 2026-12-22
 # License:          see the LICENSE file or https://www.danaco-group.pl
 
-# Code owners: GitHub requests their review on every pull request.
+# Code owners: named here; the rules of the repository do not require their review or approval of a pull request.
 * @DanacoGroup
 
 # Copyright (c) 2026 Danaco Official | Danaco Holding Group Sp. z o.o. All rights reserved.

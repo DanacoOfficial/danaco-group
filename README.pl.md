@@ -27,7 +27,7 @@ Danaco Group zaczęła w 2011 roku od codziennej pracy w hotelach Śląska Ciesz
 
 | Pozostałe produkty grupy | |
 |---|---|
-| **AI w pracy** | [Danaco Too](https://github.com/DanacoOfficial/danaco-too) · [Danaco Pilot](https://github.com/DanacoOfficial/danaco-pilot) · [Nexus Pulse](https://github.com/DanacoOfficial/danaco-nexus-pulse) |
+| **AI w pracy** | [Danaco Too](https://github.com/DanacoOfficial/danaco-too) · [Danaco Pilot](https://github.com/DanacoOfficial/danaco-pilot) · [Nexus Ziko](https://github.com/DanacoOfficial/danaco-nexus-ziko) |
 | **Prawo** | [Danaco Core](https://github.com/DanacoOfficial/danaco-core) · [Danaco LEX](https://github.com/DanacoOfficial/danaco-lex) · [Danaco LEX Instytucje](https://github.com/DanacoOfficial/danaco-lex-instytucje) |
 | **Hotele** | [Danaco Hotels](https://github.com/DanacoOfficial/danaco-hotels) |
 | **Komunikacja i internet** | [Danaco Mail](https://github.com/DanacoOfficial/danaco-mail) · [Danaco Lynx](https://github.com/DanacoOfficial/danaco-lynx) · [Danaco AiO](https://github.com/DanacoOfficial/danaco-aio) |
